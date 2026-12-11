@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "LightFinanceETL", "LightFinanceETL.dtproj", "{5C23489D-2476-7570-2E66-4215DB49B03A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5C23489D-2476-7570-2E66-4215DB49B03A}.Development|Default.ActiveCfg = Development
+		{5C23489D-2476-7570-2E66-4215DB49B03A}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {71BC0F1A-26D3-463F-A07F-F1FF6A4A2A5B}
+	EndGlobalSection
+EndGlobal

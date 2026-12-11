@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "73804a91cc894f628b45",
+  "position": {
+    "x": 772,
+    "y": 202,
+    "z": 1200,
+    "height": 250,
+    "width": 492,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation"
+                        }
+                      },
+                      "Hierarchy": "Organisations"
+                    }
+                  },
+                  "Level": "Région"
+                }
+              },
+              "queryRef": "Organisation.Organisations.Région",
+              "nativeQueryRef": "Région",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation"
+                        }
+                      },
+                      "Hierarchy": "Organisations"
+                    }
+                  },
+                  "Level": "Division"
+                }
+              },
+              "queryRef": "Organisation.Organisations.Division",
+              "nativeQueryRef": "Division",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation"
+                        }
+                      },
+                      "Hierarchy": "Organisations"
+                    }
+                  },
+                  "Level": "Filiale"
+                }
+              },
+              "queryRef": "Organisation.Organisations.Filiale",
+              "nativeQueryRef": "Filiale",
+              "active": false
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires net"
+                }
+              },
+              "queryRef": "Finance.Chiffre d'affaires net",
+              "nativeQueryRef": "Chiffre d'affaires net"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chiffre d''affaires net par organisation'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

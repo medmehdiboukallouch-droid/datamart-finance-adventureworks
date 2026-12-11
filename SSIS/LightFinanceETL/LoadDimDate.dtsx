@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:21:53 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="Generation de la dimension Temps par code SQL, a partir de la date de debut du parametre DimDateStartDate."
+  DTS:DTSID="{5F6BAAA2-11F8-4AD6-A241-E696839875F3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadDimDate"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{2265DCAA-86E2-486C-A830-17405A579A57}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_LightFinanceDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C6391A16-0443-4EC9-BB48-670A57CE0330}"
+      DTS:ObjectName="CM_LightFinanceDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimDate;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Generer DimDate"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Insere uniquement les dates absentes : idempotent."
+      DTS:DTSID="{CA6EE429-2760-491B-B50A-7B19EAB8C9A0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Generer DimDate"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_Generate_DimDate @StartDate = '" + @[$Project::DimDateStartDate] + "', @EndDate = " + (@[$Project::DimDateEndDate] == "" ? "NULL" : "'" + @[$Project::DimDateEndDate] + "'") + ";"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C6391A16-0443-4EC9-BB48-670A57CE0330}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Generate_DimDate @StartDate = '2010-01-01', @EndDate = '2014-12-31';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Generer DimDate"
+          TopLeft="40,30" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

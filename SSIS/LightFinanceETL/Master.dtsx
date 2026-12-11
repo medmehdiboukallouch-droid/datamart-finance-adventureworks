@@ -1,0 +1,256 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:22:07 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="Orchestration : dimensions independantes en parallele, puis organisation (depend des devises), faits, cube."
+  DTS:DTSID="{6D102D66-3533-4AED-829D-C6E30705F2D5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Master"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{BAFC744E-4EED-41DB-869C-893430DEC2F1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DimAccount"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{32ABDAEA-3C70-4A81-92A6-6F2C9AD7765B}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimAccount"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadDimAccount.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DimCurrency"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{392FA169-F769-48C7-83D5-B6B9C86F6D2E}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimCurrency"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadDimCurrency.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DimDate"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{EB8A2999-B5EA-42C8-82F6-A4DEE77B0C99}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimDate"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadDimDate.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DimDepartmentGroup"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{F8B06DC8-9D7F-4D74-9101-BE54475DFBC4}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimDepartmentGroup"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadDimDepartmentGroup.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DimOrganization (SCD)"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{5AEDDDE2-4C13-48F5-ADB9-454F0F808E9D}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimOrganization (SCD)"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadDimOrganization.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DimScenario"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{547AE78F-F3EC-4313-960B-FC45CD847EA4}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimScenario"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadDimScenario.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\FactFinance"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{B7F0F768-2CDC-4376-8DF4-F5BDE10F3180}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FactFinance"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>LoadFactFinance.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Traiter le cube SSAS"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{B4D46C96-18C5-4C93-BE8D-0AC903A3BE1E}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Traiter le cube SSAS"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>ProcessCube.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{527055DD-5C57-48EF-9F53-D787A4A60ED6\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{527055DD-5C57-48EF-9F53-D787A4A60ED6}"
+      DTS:From="Package\DimDate"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{527055DD-5C57-48EF-9F53-D787A4A60ED6}"
+      DTS:To="Package\FactFinance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{78DF37AA-FC5B-49F4-B166-65011F0D6FB4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{78DF37AA-FC5B-49F4-B166-65011F0D6FB4}"
+      DTS:From="Package\DimDepartmentGroup"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{78DF37AA-FC5B-49F4-B166-65011F0D6FB4}"
+      DTS:To="Package\FactFinance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{8EEFF08D-2BA1-457B-B080-063C79412BCE\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{8EEFF08D-2BA1-457B-B080-063C79412BCE}"
+      DTS:From="Package\DimCurrency"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{8EEFF08D-2BA1-457B-B080-063C79412BCE}"
+      DTS:To="Package\DimOrganization (SCD)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B507EA54-1A42-450D-B523-3DF40852E125\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B507EA54-1A42-450D-B523-3DF40852E125}"
+      DTS:From="Package\DimAccount"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B507EA54-1A42-450D-B523-3DF40852E125}"
+      DTS:To="Package\FactFinance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{CF4E1E46-A31B-46DF-9D4D-4285F569E073\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{CF4E1E46-A31B-46DF-9D4D-4285F569E073}"
+      DTS:From="Package\DimOrganization (SCD)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{CF4E1E46-A31B-46DF-9D4D-4285F569E073}"
+      DTS:To="Package\FactFinance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F2D6ADD1-F9DB-4EBB-B41D-87674B81D05D\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F2D6ADD1-F9DB-4EBB-B41D-87674B81D05D}"
+      DTS:From="Package\DimScenario"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F2D6ADD1-F9DB-4EBB-B41D-87674B81D05D}"
+      DTS:To="Package\FactFinance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{FE0E5A26-4572-4D68-95EB-1F3C22196C80\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{FE0E5A26-4572-4D68-95EB-1F3C22196C80}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[$Project::ProcessCube]"
+      DTS:From="Package\FactFinance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{FE0E5A26-4572-4D68-95EB-1F3C22196C80}"
+      DTS:To="Package\Traiter le cube SSAS" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DimDate"
+          TopLeft="20,30" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DimCurrency"
+          TopLeft="250,30" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DimScenario"
+          TopLeft="480,30" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DimDepartmentGroup"
+          TopLeft="710,30" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DimAccount"
+          TopLeft="940,30" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DimOrganization (SCD)"
+          TopLeft="250,150" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\FactFinance"
+          TopLeft="480,270" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\Traiter le cube SSAS"
+          TopLeft="480,390" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

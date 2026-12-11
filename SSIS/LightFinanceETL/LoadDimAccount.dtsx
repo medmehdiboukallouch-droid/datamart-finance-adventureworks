@@ -1,0 +1,646 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:22:01 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="DimAccount (plan de comptes parent-enfant) depuis AdventureWorksDW ; delta SCD 1."
+  DTS:DTSID="{6F489050-43F4-442A-926A-AF97CFBA5928}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadDimAccount"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{062CCA59-74DB-496D-9158-0D56DAB0C444}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4C90DE82-B16A-409A-AB47-A7D7FF19CC4D}"
+      DTS:ObjectName="CM_AdventureWorksDW">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::SourceDwDatabase]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AdventureWorksDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimAccount;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_LightFinanceDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4FABE7D2-8CD1-4593-AD3F-EB4F5B799B74}"
+      DTS:ObjectName="CM_LightFinanceDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimAccount;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Delta SCD1 DimAccount"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Met a jour les comptes modifies, insere les nouveaux, resout ParentAccountKey."
+      DTS:DTSID="{77E5E534-E6B5-45B8-ACE6-B3554EF5A805}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta SCD1 DimAccount"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4FABE7D2-8CD1-4593-AD3F-EB4F5B799B74}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Load_DimAccount;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraire vers stg_Account"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Copie de la source vers la zone de transit."
+      DTS:DTSID="{22261E04-0BBF-4A8C-A83A-E7737807C83C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire vers stg_Account"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="AdventureWorksDW DimAccount"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT AccountKey AS SourceAccountKey, AccountCodeAlternateKey, ParentAccountCodeAlternateKey, AccountDescription, AccountType, Operator, CustomMembers, ValueType, CustomMemberOptions FROM dbo.DimAccount</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[SourceAccountKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[SourceAccountKey]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[SourceAccountKey]"
+                      name="SourceAccountKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      name="AccountCodeAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[ParentAccountCodeAlternateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[ParentAccountCodeAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[ParentAccountCodeAlternateKey]"
+                      name="ParentAccountCodeAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountDescription]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[AccountDescription]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountDescription]"
+                      name="AccountDescription"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[AccountType]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountType]"
+                      name="AccountType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[Operator]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[Operator]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[Operator]"
+                      name="Operator"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[CustomMembers]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[CustomMembers]"
+                      length="300"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[CustomMembers]"
+                      name="CustomMembers"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[ValueType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[ValueType]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[ValueType]"
+                      name="ValueType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[CustomMemberOptions]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[CustomMemberOptions]"
+                      length="200"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[CustomMemberOptions]"
+                      name="CustomMemberOptions"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[SourceAccountKey]"
+                      dataType="i4"
+                      name="SourceAccountKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      name="AccountCodeAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[ParentAccountCodeAlternateKey]"
+                      dataType="i4"
+                      name="ParentAccountCodeAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[AccountDescription]"
+                      dataType="wstr"
+                      length="50"
+                      name="AccountDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[AccountType]"
+                      dataType="wstr"
+                      length="50"
+                      name="AccountType" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[Operator]"
+                      dataType="wstr"
+                      length="50"
+                      name="Operator" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[CustomMembers]"
+                      dataType="wstr"
+                      length="300"
+                      name="CustomMembers" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[ValueType]"
+                      dataType="wstr"
+                      length="50"
+                      name="ValueType" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].ExternalColumns[CustomMemberOptions]"
+                      dataType="wstr"
+                      length="200"
+                      name="CustomMemberOptions" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[SourceAccountKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[SourceAccountKey]"
+                      name="SourceAccountKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      name="AccountCodeAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ParentAccountCodeAlternateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ParentAccountCodeAlternateKey]"
+                      name="ParentAccountCodeAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[AccountDescription]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[AccountDescription]"
+                      name="AccountDescription" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[AccountType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[AccountType]"
+                      name="AccountType" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[Operator]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[Operator]"
+                      name="Operator" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[CustomMembers]"
+                      dataType="wstr"
+                      length="300"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[CustomMembers]"
+                      name="CustomMembers" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ValueType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ValueType]"
+                      name="ValueType" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[CustomMemberOptions]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[CustomMemberOptions]"
+                      name="CustomMemberOptions" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire vers stg_Account\Staging stg_Account"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Staging stg_Account"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Account]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Account\Staging stg_Account.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[SourceAccountKey]"
+                      cachedDataType="i4"
+                      cachedName="SourceAccountKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[SourceAccountKey]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[SourceAccountKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[AccountCodeAlternateKey]"
+                      cachedDataType="i4"
+                      cachedName="AccountCodeAlternateKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountCodeAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[ParentAccountCodeAlternateKey]"
+                      cachedDataType="i4"
+                      cachedName="ParentAccountCodeAlternateKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[ParentAccountCodeAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[ParentAccountCodeAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[AccountDescription]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="AccountDescription"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountDescription]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountDescription]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[AccountType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="AccountType"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountType]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[AccountType]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[Operator]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Operator"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[Operator]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[Operator]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[CustomMembers]"
+                      cachedDataType="wstr"
+                      cachedLength="300"
+                      cachedName="CustomMembers"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomMembers]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[CustomMembers]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[ValueType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ValueType"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[ValueType]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[ValueType]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].Columns[CustomMemberOptions]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="CustomMemberOptions"
+                      externalMetadataColumnId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomMemberOptions]"
+                      lineageId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB].Columns[CustomMemberOptions]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[SourceAccountKey]"
+                      dataType="i4"
+                      name="SourceAccountKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      name="AccountCodeAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[ParentAccountCodeAlternateKey]"
+                      dataType="i4"
+                      name="ParentAccountCodeAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountDescription]"
+                      dataType="wstr"
+                      length="50"
+                      name="AccountDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountType]"
+                      dataType="wstr"
+                      length="50"
+                      name="AccountType" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[Operator]"
+                      dataType="wstr"
+                      length="50"
+                      name="Operator" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomMembers]"
+                      dataType="wstr"
+                      length="300"
+                      name="CustomMembers" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[ValueType]"
+                      dataType="wstr"
+                      length="50"
+                      name="ValueType" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomMemberOptions]"
+                      dataType="wstr"
+                      length="200"
+                      name="CustomMemberOptions" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Account\Staging stg_Account.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\Staging stg_Account.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Account\Staging stg_Account.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Account\Staging stg_Account.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire vers stg_Account.Paths[Sortie de source OLE DB]"
+              endId="Package\Extraire vers stg_Account\Staging stg_Account.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider stg_Account"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Le staging ne contient que l'extraction du jour."
+      DTS:DTSID="{CEBF72C5-B90E-4A57-9AD3-D24EC23D4289}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider stg_Account"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4FABE7D2-8CD1-4593-AD3F-EB4F5B799B74}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [stg].[Account];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{6612ABE0-2678-4473-B880-812F44953D99\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{6612ABE0-2678-4473-B880-812F44953D99}"
+      DTS:From="Package\Extraire vers stg_Account"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{6612ABE0-2678-4473-B880-812F44953D99}"
+      DTS:To="Package\Delta SCD1 DimAccount" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F83C4C8C-3736-4075-8FE2-1ECA665B639C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F83C4C8C-3736-4075-8FE2-1ECA665B639C}"
+      DTS:From="Package\Vider stg_Account"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F83C4C8C-3736-4075-8FE2-1ECA665B639C}"
+      DTS:To="Package\Extraire vers stg_Account" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Vider stg_Account"
+          TopLeft="40,30" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Extraire vers stg_Account"
+          TopLeft="40,130" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Delta SCD1 DimAccount"
+          TopLeft="40,230" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extraire vers stg_Account">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Account\AdventureWorksDW DimAccount"
+          TopLeft="60,30" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Account\Staging stg_Account"
+          TopLeft="60,130" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,425 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:21:58 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="DimScenario depuis AdventureWorksDW ; delta SCD 1 (cle metier = nom du scenario)."
+  DTS:DTSID="{006A28E3-AC9A-4A45-90C9-4E00BD733F6C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadDimScenario"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{EE6AE03D-B176-49EF-B799-950B616992FA}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{ED507719-1A05-41C9-8587-8E31912B36E0}"
+      DTS:ObjectName="CM_AdventureWorksDW">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::SourceDwDatabase]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AdventureWorksDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimScenario;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_LightFinanceDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A25A261D-EF94-4260-96FA-349EDC150B6F}"
+      DTS:ObjectName="CM_LightFinanceDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimScenario;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Delta SCD1 DimScenario"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Insere les scenarios absents du datamart."
+      DTS:DTSID="{8F311F05-65B9-48F5-80D7-377CF649E748}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta SCD1 DimScenario"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A25A261D-EF94-4260-96FA-349EDC150B6F}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Load_DimScenario;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraire vers stg_Scenario"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Copie de la source vers la zone de transit."
+      DTS:DTSID="{242B67B1-CA66-4762-8654-5841FB9F86FB}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire vers stg_Scenario"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="AdventureWorksDW DimScenario"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ScenarioKey AS SourceScenarioKey, ScenarioName FROM dbo.DimScenario</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].Columns[SourceScenarioKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].ExternalColumns[SourceScenarioKey]"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].Columns[SourceScenarioKey]"
+                      name="SourceScenarioKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].Columns[ScenarioName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].ExternalColumns[ScenarioName]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].Columns[ScenarioName]"
+                      name="ScenarioName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].ExternalColumns[SourceScenarioKey]"
+                      dataType="i4"
+                      name="SourceScenarioKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].ExternalColumns[ScenarioName]"
+                      dataType="wstr"
+                      length="50"
+                      name="ScenarioName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[SourceScenarioKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[SourceScenarioKey]"
+                      name="SourceScenarioKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[ScenarioName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[ScenarioName]"
+                      name="ScenarioName" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Staging stg_Scenario"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Scenario]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB].Columns[SourceScenarioKey]"
+                      cachedDataType="i4"
+                      cachedName="SourceScenarioKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB].ExternalColumns[SourceScenarioKey]"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].Columns[SourceScenarioKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB].Columns[ScenarioName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ScenarioName"
+                      externalMetadataColumnId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB].ExternalColumns[ScenarioName]"
+                      lineageId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB].Columns[ScenarioName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB].ExternalColumns[SourceScenarioKey]"
+                      dataType="i4"
+                      name="SourceScenarioKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB].ExternalColumns[ScenarioName]"
+                      dataType="wstr"
+                      length="50"
+                      name="ScenarioName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire vers stg_Scenario.Paths[Sortie de source OLE DB]"
+              endId="Package\Extraire vers stg_Scenario\Staging stg_Scenario.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider stg_Scenario"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Le staging ne contient que l'extraction du jour."
+      DTS:DTSID="{68A7E3C2-78D7-4848-953B-CA4B1784321D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider stg_Scenario"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A25A261D-EF94-4260-96FA-349EDC150B6F}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [stg].[Scenario];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{45B4BD08-A442-4376-812E-EB18E3A02989\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{45B4BD08-A442-4376-812E-EB18E3A02989}"
+      DTS:From="Package\Vider stg_Scenario"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{45B4BD08-A442-4376-812E-EB18E3A02989}"
+      DTS:To="Package\Extraire vers stg_Scenario" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C479A94D-8EA7-4A8A-B8E7-350AE008E73E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C479A94D-8EA7-4A8A-B8E7-350AE008E73E}"
+      DTS:From="Package\Extraire vers stg_Scenario"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C479A94D-8EA7-4A8A-B8E7-350AE008E73E}"
+      DTS:To="Package\Delta SCD1 DimScenario" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Vider stg_Scenario"
+          TopLeft="40,30" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Extraire vers stg_Scenario"
+          TopLeft="40,130" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Delta SCD1 DimScenario"
+          TopLeft="40,230" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extraire vers stg_Scenario">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Scenario\AdventureWorksDW DimScenario"
+          TopLeft="60,30" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Scenario\Staging stg_Scenario"
+          TopLeft="60,130" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ProductVersion>17.0.0.0</ProductVersion>
+  <SchemaVersion>9.0.2.10</SchemaVersion>
+  <Database>
+    <Name>LightFinanceOLAP.database</Name>
+    <FullPath>LightFinanceOLAP.database</FullPath>
+  </Database>
+  <Cubes>
+    <ProjectItem>
+      <Name>Finance.cube</Name>
+      <FullPath>Finance.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>Finance.partitions</Name>
+          <FullPath>Finance.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Date.dim</Name>
+      <FullPath>Date.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Account.dim</Name>
+      <FullPath>Account.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Currency.dim</Name>
+      <FullPath>Currency.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Organization.dim</Name>
+      <FullPath>Organization.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>DepartmentGroup.dim</Name>
+      <FullPath>DepartmentGroup.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Scenario.dim</Name>
+      <FullPath>Scenario.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <DataSources>
+    <ProjectItem>
+      <Name>LightFinanceDW.ds</Name>
+      <FullPath>LightFinanceDW.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>LightFinanceDW.dsv</Name>
+      <FullPath>LightFinanceDW.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
+  <MiningModels />
+  <Roles />
+  <Assemblies />
+  <DTSPackages />
+  <Miscellaneous />
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <ConnectionMappings />
+        <ConnectionSecurityMappings />
+        <DeploymentServerName>localhost</DeploymentServerName>
+        <DeploymentServerDatabase>LightFinanceOLAP</DeploymentServerDatabase>
+        <ProcessingOption>Default</ProcessingOption>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

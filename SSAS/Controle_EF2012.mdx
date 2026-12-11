@@ -1,0 +1,16 @@
+/* Contrôle du cube LightFinanceOLAP : indicateurs de l'exercice fiscal 2011-2012
+   (juillet 2011 à juin 2012), scénario Réel. À comparer avec sql\08_reference_EF2012.sql
+   et avec la page « Vue d'ensemble » de Power BI filtrée sur EF 2011-2012. */
+SELECT
+  { [Measures].[Chiffre d'affaires net],
+    [Measures].[Marge brute],
+    [Measures].[Résultat d'exploitation],
+    [Measures].[Résultat net],
+    [Measures].[Taux de marge brute],
+    [Measures].[Réel (mois budgétés)],
+    [Measures].[Budget],
+    [Measures].[Taux de réalisation],
+    [Measures].[Total actif],
+    [Measures].[Trésorerie] } ON COLUMNS
+FROM [Finance]
+WHERE ( [Date].[Exercice fiscal].&[2011] )

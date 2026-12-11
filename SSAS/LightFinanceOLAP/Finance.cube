@@ -1,0 +1,401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Finance</ID>
+  <Name>Finance</Name>
+  <Description>Situation financiere AdventureWorks : reel, budget, prevision par compte, organisation, departement et periode</Description>
+  <Language>1036</Language>
+  <Collation>Latin1_General_CI_AS</Collation>
+  <Dimensions>
+    <Dimension>
+      <ID>Dim Date</ID>
+      <Name>Date</Name>
+      <DimensionID>Dim Date</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Date Key</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Month</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Quarter</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Semester</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Year</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Fiscal Quarter</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Fiscal Semester</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Fiscal Year</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Month Of Year</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Day Of Week</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Calendar</HierarchyID>
+        </Hierarchy>
+        <Hierarchy>
+          <HierarchyID>Fiscal</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Dim Account</ID>
+      <Name>Compte</Name>
+      <DimensionID>Dim Account</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Account Key</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Accounts</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Account Type</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Value Type</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Account Code</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Dim Organization</ID>
+      <Name>Organisation</Name>
+      <DimensionID>Dim Organization</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Organization Key</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Organizations</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Currency Key</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Ownership</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Version</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Organization Code</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Entity</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Dim Department Group</ID>
+      <Name>Groupe de départements</Name>
+      <DimensionID>Dim Department Group</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Department Group Key</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Department Groups</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Dim Scenario</ID>
+      <Name>Scénario</Name>
+      <DimensionID>Dim Scenario</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Scenario Key</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Dim Currency</ID>
+      <Name>Devise</Name>
+      <DimensionID>Dim Currency</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Currency Key</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Currency Code</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fact Finance</ID>
+      <Name>Finance</Name>
+      <Measures>
+        <Measure>
+          <ID>Amount</ID>
+          <Name>Montant</Name>
+          <AggregateFunction>ByAccount</AggregateFunction>
+          <Source>
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactFinance</TableID>
+              <ColumnID>Amount</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>Fact Finance Count</ID>
+          <Name>Nb lignes</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="RowBinding">
+              <TableID>dbo_FactFinance</TableID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Dim Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactFinance</TableID>
+                    <ColumnID>DateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Dim Account</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Account Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactFinance</TableID>
+                    <ColumnID>AccountKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Dim Organization</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Organization Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactFinance</TableID>
+                    <ColumnID>OrganizationKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Dim Department Group</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Department Group Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactFinance</TableID>
+                    <ColumnID>DepartmentGroupKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Dim Scenario</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Scenario Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactFinance</TableID>
+                    <ColumnID>ScenarioKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="ReferenceMeasureGroupDimension">
+          <CubeDimensionID>Dim Currency</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Currency Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimOrganization</TableID>
+                    <ColumnID>CurrencyKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+          <IntermediateCubeDimensionID>Dim Organization</IntermediateCubeDimensionID>
+          <IntermediateGranularityAttributeID>Currency Key</IntermediateGranularityAttributeID>
+          <Materialization>Regular</Materialization>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source>
+    <DataSourceViewID>LightFinanceDW</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript>
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <Commands>
+        <Command>
+          <Text>/* Script de calcul du cube Finance */
+CALCULATE;
+
+-- Mesures par scenario (le scenario n'est pas agregeable : on lit chaque scenario explicitement)
+CREATE MEMBER CURRENTCUBE.[Measures].[Réel]
+ AS ([Measures].[Montant], [Scénario].[Scénario].&amp;[1]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Analyse budgétaire', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Budget]
+ AS ([Measures].[Montant], [Scénario].[Scénario].&amp;[2]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Analyse budgétaire', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+-- Le budget n'existe que pour certains mois : on ne compare le reel qu'aux mois budgetes
+-- (sinon le reel de toutes les annees serait rapporte au budget de deux annees). Sum et non Aggregate :
+-- le budget ne porte que sur des comptes de resultat (flux), et Aggregate ne s'applique pas a ByAccount ici.
+CREATE MEMBER CURRENTCUBE.[Measures].[Réel (mois budgétés)]
+ AS Sum(Filter(EXISTING [Date].[Mois].[Mois].Members, NOT IsEmpty([Measures].[Budget])), [Measures].[Réel]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Analyse budgétaire', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Écart Réel - Budget]
+ AS IIF(IsEmpty([Measures].[Budget]), NULL, [Measures].[Réel (mois budgétés)] - [Measures].[Budget]),
+FORMAT_STRING = "#,##0;-#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Analyse budgétaire', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Écart % / Budget]
+ AS IIF([Measures].[Budget] = 0, NULL, ([Measures].[Réel (mois budgétés)] - [Measures].[Budget]) / ABS([Measures].[Budget])),
+FORMAT_STRING = "0.0 %;-0.0 %", VISIBLE = 1, DISPLAY_FOLDER = 'Analyse budgétaire', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de réalisation]
+ AS IIF([Measures].[Budget] = 0, NULL, [Measures].[Réel (mois budgétés)] / [Measures].[Budget]),
+FORMAT_STRING = "0.0 %", VISIBLE = 1, DISPLAY_FOLDER = 'Analyse budgétaire', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+-- Intelligence temporelle (hierarchie Calendrier)
+CREATE MEMBER CURRENTCUBE.[Measures].[Réel N-1]
+ AS ([Measures].[Réel], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Évolution', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Évolution % N/N-1]
+ AS IIF([Measures].[Réel N-1] = 0, NULL, ([Measures].[Réel] - [Measures].[Réel N-1]) / ABS([Measures].[Réel N-1])),
+FORMAT_STRING = "0.0 %;-0.0 %", VISIBLE = 1, DISPLAY_FOLDER = 'Évolution', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Réel cumul annuel]
+ AS Aggregate(PeriodsToDate([Date].[Calendrier].[Année], [Date].[Calendrier].CurrentMember), [Measures].[Réel]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Évolution', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+-- Indicateurs cles (comptes du plan AdventureWorks ; #ACCnnnn# = cle du compte de code nnnn,
+-- resolue au deploiement a partir de la cle metier : le script ne depend pas des IDENTITY)
+CREATE MEMBER CURRENTCUBE.[Measures].[Chiffre d'affaires net]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[49]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Marge brute]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[48]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Charges d'exploitation]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[57]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Résultat d'exploitation]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[47]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Résultat net]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[46]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Résultat net budgété]
+ AS ([Measures].[Budget], [Compte].[Comptes].&amp;[46]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de marge brute]
+ AS IIF([Measures].[Chiffre d'affaires net] = 0, NULL, [Measures].[Marge brute] / [Measures].[Chiffre d'affaires net]),
+FORMAT_STRING = "0.0 %", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de marge d'exploitation]
+ AS IIF([Measures].[Chiffre d'affaires net] = 0, NULL, [Measures].[Résultat d'exploitation] / [Measures].[Chiffre d'affaires net]),
+FORMAT_STRING = "0.0 %", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+-- Bilan : solde de fin de periode (agregation ByAccount -&gt; LastNonEmpty pour les actifs)
+CREATE MEMBER CURRENTCUBE.[Measures].[Total actif]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[2]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Trésorerie]
+ AS ([Measures].[Réel], [Compte].[Comptes].&amp;[4]),
+FORMAT_STRING = "#,##0", VISIBLE = 1, DISPLAY_FOLDER = 'Indicateurs clés', ASSOCIATED_MEASURE_GROUP = 'Finance';
+
+-- Indicateur : le reel atteint-il le budget ?
+CREATE KPI CURRENTCUBE.[Réalisation du budget] AS [Measures].[Réel (mois budgétés)] * 1,
+GOAL = [Measures].[Budget] * 1,
+STATUS = CASE WHEN IsEmpty([Measures].[Taux de réalisation]) THEN NULL
+              WHEN [Measures].[Taux de réalisation] &gt;= 1 THEN 1
+              WHEN [Measures].[Taux de réalisation] &gt;= 0.9 THEN 0
+              ELSE -1 END,
+STATUS_GRAPHIC = 'Traffic Light',
+DISPLAY_FOLDER = 'Analyse budgétaire',
+ASSOCIATED_MEASURE_GROUP = 'Finance';
+</Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+</Cube>

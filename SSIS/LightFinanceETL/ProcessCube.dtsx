@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:22:06 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="Retraitement complet de la base multidimensionnelle LightFinanceOLAP apres le chargement."
+  DTS:DTSID="{4237C2CB-E33F-43F3-830A-B5015136D767}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="ProcessCube"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{1FBBC43E-5DBD-42BC-AA99-E58B91F73B24}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_SSAS_LightFinanceOLAP]"
+      DTS:CreationName="MSOLAP100"
+      DTS:DTSID="{EA080B2C-0B03-4180-A12D-102E1E0E90C5}"
+      DTS:ObjectName="CM_SSAS_LightFinanceOLAP">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::SsasServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceOLAP;Provider=MSOLAP;Integrated Security=SSPI;Impersonation Level=Impersonate;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Traiter le cube (ProcessFull)"
+      DTS:CreationName="Microsoft.ASExecuteDDLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Commande XMLA : ProcessFull de la base LightFinanceOLAP."
+      DTS:DTSID="{F03C3911-D4A7-4709-BB56-050830823D71}"
+      DTS:ExecutableType="Microsoft.ASExecuteDDLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Traiter le cube (ProcessFull)"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ASDdlData
+          ConnectionName="CM_SSAS_LightFinanceOLAP"
+          SourceType="DirectInput"
+          Source="&lt;Batch xmlns=&quot;http://schemas.microsoft.com/analysisservices/2003/engine&quot;&gt;&#xA;  &lt;Process&gt;&#xA;    &lt;Object&gt;&lt;DatabaseID&gt;LightFinanceOLAP&lt;/DatabaseID&gt;&lt;/Object&gt;&#xA;    &lt;Type&gt;ProcessFull&lt;/Type&gt;&#xA;  &lt;/Process&gt;&#xA;&lt;/Batch&gt;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Traiter le cube (ProcessFull)"
+          TopLeft="40,30" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

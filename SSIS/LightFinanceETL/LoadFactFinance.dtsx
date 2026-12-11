@@ -1,0 +1,704 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:22:04 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="FactFinance : delta par fenetre glissante (filigrane = 1er jour du mois de la derniere date chargee)."
+  DTS:DTSID="{F8C69DD6-FFD0-468D-81E0-50A8D2CE07BC}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadFactFinance"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{E8C6F4EC-F2DC-46BD-9194-E5EC4A6DC46F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F0AB1693-C5B8-4A81-8BB7-C0CDD858D016}"
+      DTS:ObjectName="CM_AdventureWorksDW">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::SourceDwDatabase]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AdventureWorksDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadFactFinance;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_LightFinanceDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E5958CAC-4BEE-4903-8CFE-01B251C158C6}"
+      DTS:ObjectName="CM_LightFinanceDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadFactFinance;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2F5B7DF7-02A4-4E13-8B1D-78820C295592}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FromDateKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B0EE019B-0C25-4DC8-A722-8007E659DCF5}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsExtracted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4F08DBA5-BAED-4356-8A89-8E04DFD2A96B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;SELECT f.FinanceKey AS SourceFinanceKey, f.DateKey, f.OrganizationKey AS OrganizationAlternateKey, g.DepartmentGroupName, s.ScenarioName, a.AccountCodeAlternateKey, f.Amount, f.[Date] FROM dbo.FactFinance f LEFT JOIN dbo.DimDepartmentGroup g ON g.DepartmentGroupKey = f.DepartmentGroupKey LEFT JOIN dbo.DimScenario s ON s.ScenarioKey = f.ScenarioKey LEFT JOIN dbo.DimAccount a ON a.AccountKey = f.AccountKey WHERE f.DateKey &gt;= &quot; + (DT_WSTR, 12) @[User::FromDateKey]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceQuery">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT f.FinanceKey AS SourceFinanceKey, f.DateKey, f.OrganizationKey AS OrganizationAlternateKey, g.DepartmentGroupName, s.ScenarioName, a.AccountCodeAlternateKey, f.Amount, f.[Date] FROM dbo.FactFinance f LEFT JOIN dbo.DimDepartmentGroup g ON g.DepartmentGroupKey = f.DepartmentGroupKey LEFT JOIN dbo.DimScenario s ON s.ScenarioKey = f.ScenarioKey LEFT JOIN dbo.DimAccount a ON a.AccountKey = f.AccountKey WHERE f.DateKey &gt;= 0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger FactFinance"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Supprime puis recharge la fenetre ; resolution des cles (SCD2 a la date du fait) ; rejets journalises."
+      DTS:DTSID="{058787FD-3699-4430-9EB8-52F8B2A237BD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger FactFinance"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_Load_FactFinance @FromDateKey = " + (DT_WSTR, 12) @[User::FromDateKey] + ";"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E5958CAC-4BEE-4903-8CFE-01B251C158C6}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Load_FactFinance @FromDateKey = 0;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraire la fenetre vers stg_Finance"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Seules les lignes de la fenetre sont lues dans la source."
+      DTS:DTSID="{78C8CC6E-F142-413F-938E-50750F057DF7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire la fenetre vers stg_Finance"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="AdventureWorksDW FactFinance (fenetre)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT f.FinanceKey AS SourceFinanceKey, f.DateKey, f.OrganizationKey AS OrganizationAlternateKey, g.DepartmentGroupName, s.ScenarioName, a.AccountCodeAlternateKey, f.Amount, f.[Date] FROM dbo.FactFinance f LEFT JOIN dbo.DimDepartmentGroup g ON g.DepartmentGroupKey = f.DepartmentGroupKey LEFT JOIN dbo.DimScenario s ON s.ScenarioKey = f.ScenarioKey LEFT JOIN dbo.DimAccount a ON a.AccountKey = f.AccountKey WHERE f.DateKey &gt;= 0</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable">User::SourceQuery</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[SourceFinanceKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[SourceFinanceKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[SourceFinanceKey]"
+                      name="SourceFinanceKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[OrganizationAlternateKey]"
+                      name="OrganizationAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[DepartmentGroupName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[DepartmentGroupName]"
+                      length="50"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[DepartmentGroupName]"
+                      name="DepartmentGroupName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[ScenarioName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[ScenarioName]"
+                      length="50"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[ScenarioName]"
+                      name="ScenarioName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      name="AccountCodeAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[Amount]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[Amount]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[Amount]"
+                      name="Amount"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[Date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[Date]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[SourceFinanceKey]"
+                      dataType="i4"
+                      name="SourceFinanceKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      name="OrganizationAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[DepartmentGroupName]"
+                      dataType="wstr"
+                      length="50"
+                      name="DepartmentGroupName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[ScenarioName]"
+                      dataType="wstr"
+                      length="50"
+                      name="ScenarioName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      name="AccountCodeAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[Amount]"
+                      dataType="r8"
+                      name="Amount" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].ExternalColumns[Date]"
+                      dataType="dbTimeStamp"
+                      name="Date" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[SourceFinanceKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[SourceFinanceKey]"
+                      name="SourceFinanceKey" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[OrganizationAlternateKey]"
+                      name="OrganizationAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[DepartmentGroupName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[DepartmentGroupName]"
+                      name="DepartmentGroupName" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[ScenarioName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[ScenarioName]"
+                      name="ScenarioName" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[AccountCodeAlternateKey]"
+                      name="AccountCodeAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[Amount]"
+                      dataType="r8"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[Amount]"
+                      name="Amount" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[Date]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[Date]"
+                      name="Date" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Compter les lignes extraites">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::RowsExtracted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Staging stg_Finance"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Finance]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[SourceFinanceKey]"
+                      cachedDataType="i4"
+                      cachedName="SourceFinanceKey"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[SourceFinanceKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[SourceFinanceKey]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[OrganizationAlternateKey]"
+                      cachedDataType="i4"
+                      cachedName="OrganizationAlternateKey"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[OrganizationAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[DepartmentGroupName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="DepartmentGroupName"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentGroupName]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[DepartmentGroupName]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[ScenarioName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ScenarioName"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[ScenarioName]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[ScenarioName]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[AccountCodeAlternateKey]"
+                      cachedDataType="i4"
+                      cachedName="AccountCodeAlternateKey"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[AccountCodeAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[Amount]"
+                      cachedDataType="r8"
+                      cachedName="Amount"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[Amount]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[Amount]" />
+                    <inputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].Columns[Date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Date"
+                      externalMetadataColumnId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[Date]"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB].Columns[Date]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[SourceFinanceKey]"
+                      dataType="i4"
+                      name="SourceFinanceKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      name="OrganizationAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentGroupName]"
+                      dataType="wstr"
+                      length="50"
+                      name="DepartmentGroupName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[ScenarioName]"
+                      dataType="wstr"
+                      length="50"
+                      name="ScenarioName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[AccountCodeAlternateKey]"
+                      dataType="i4"
+                      name="AccountCodeAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[Amount]"
+                      dataType="r8"
+                      name="Amount" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB].ExternalColumns[Date]"
+                      dataType="dbTimeStamp"
+                      name="Date" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire la fenetre vers stg_Finance.Paths[Nombre de lignes sortie 1]"
+              endId="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\Extraire la fenetre vers stg_Finance.Paths[Sortie de source OLE DB]"
+              endId="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source OLE DB"
+              startId="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre).Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Lire le filigrane"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Calcule la date de debut de la fenetre a recharger (0 = chargement complet)."
+      DTS:DTSID="{48B452E3-0BA5-47AA-8070-E318CA8B2749}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lire le filigrane"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_Get_FactFinance_FromDateKey @ForcedFromDateKey = " + (DT_WSTR, 12) @[$Project::FactReloadFromDateKey] + ";"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E5958CAC-4BEE-4903-8CFE-01B251C158C6}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Get_FactFinance_FromDateKey @ForcedFromDateKey = 0;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::FromDateKey" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider stg_Finance"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Le staging ne contient que la fenetre extraite."
+      DTS:DTSID="{54A23259-B1F5-4BFB-8125-1D46DA1D6373}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider stg_Finance"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E5958CAC-4BEE-4903-8CFE-01B251C158C6}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.Finance;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1ACC405A-6F5F-41A3-99BD-015B2ECAF6C2\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1ACC405A-6F5F-41A3-99BD-015B2ECAF6C2}"
+      DTS:From="Package\Vider stg_Finance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1ACC405A-6F5F-41A3-99BD-015B2ECAF6C2}"
+      DTS:To="Package\Extraire la fenetre vers stg_Finance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{3590CFED-3207-4241-BBCE-8A6B148E6E72\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{3590CFED-3207-4241-BBCE-8A6B148E6E72}"
+      DTS:From="Package\Extraire la fenetre vers stg_Finance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{3590CFED-3207-4241-BBCE-8A6B148E6E72}"
+      DTS:To="Package\Charger FactFinance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{7B562EF9-D0D2-41CD-AF58-4ACCCBA92127\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{7B562EF9-D0D2-41CD-AF58-4ACCCBA92127}"
+      DTS:From="Package\Lire le filigrane"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{7B562EF9-D0D2-41CD-AF58-4ACCCBA92127}"
+      DTS:To="Package\Vider stg_Finance" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Lire le filigrane"
+          TopLeft="40,30" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Vider stg_Finance"
+          TopLeft="40,130" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Extraire la fenetre vers stg_Finance"
+          TopLeft="40,230" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Charger FactFinance"
+          TopLeft="40,330" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extraire la fenetre vers stg_Finance">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire la fenetre vers stg_Finance\AdventureWorksDW FactFinance (fenetre)"
+          TopLeft="60,30" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire la fenetre vers stg_Finance\Compter les lignes extraites"
+          TopLeft="60,130" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire la fenetre vers stg_Finance\Staging stg_Finance"
+          TopLeft="60,230" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

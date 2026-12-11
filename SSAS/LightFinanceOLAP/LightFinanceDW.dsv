@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>LightFinanceDW</ID>
+  <Name>LightFinanceDW</Name>
+  <DataSourceID>LightFinanceDW</DataSourceID>
+  <Schema>
+    <xs:schema id="LightFinanceDW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="LightFinanceDW" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_DimDate" msprop:DbTableName="DimDate" msprop:FriendlyName="DimDate" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="FullDateAlternateKey" msprop:DbColumnName="FullDateAlternateKey" type="xs:dateTime" />
+                  <xs:element name="DayNumberOfWeek" msprop:DbColumnName="DayNumberOfWeek" type="xs:unsignedByte" />
+                  <xs:element name="EnglishDayNameOfWeek" msprop:DbColumnName="EnglishDayNameOfWeek">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SpanishDayNameOfWeek" msprop:DbColumnName="SpanishDayNameOfWeek">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="FrenchDayNameOfWeek" msprop:DbColumnName="FrenchDayNameOfWeek">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DayNumberOfMonth" msprop:DbColumnName="DayNumberOfMonth" type="xs:unsignedByte" />
+                  <xs:element name="DayNumberOfYear" msprop:DbColumnName="DayNumberOfYear" type="xs:short" />
+                  <xs:element name="WeekNumberOfYear" msprop:DbColumnName="WeekNumberOfYear" type="xs:unsignedByte" />
+                  <xs:element name="EnglishMonthName" msprop:DbColumnName="EnglishMonthName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SpanishMonthName" msprop:DbColumnName="SpanishMonthName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="FrenchMonthName" msprop:DbColumnName="FrenchMonthName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MonthNumberOfYear" msprop:DbColumnName="MonthNumberOfYear" type="xs:unsignedByte" />
+                  <xs:element name="CalendarQuarter" msprop:DbColumnName="CalendarQuarter" type="xs:unsignedByte" />
+                  <xs:element name="CalendarYear" msprop:DbColumnName="CalendarYear" type="xs:short" />
+                  <xs:element name="CalendarSemester" msprop:DbColumnName="CalendarSemester" type="xs:unsignedByte" />
+                  <xs:element name="FiscalQuarter" msprop:DbColumnName="FiscalQuarter" type="xs:unsignedByte" />
+                  <xs:element name="FiscalYear" msprop:DbColumnName="FiscalYear" type="xs:short" />
+                  <xs:element name="FiscalSemester" msprop:DbColumnName="FiscalSemester" type="xs:unsignedByte" />
+                  <xs:element name="DateLabel" msprop:Description="Date jj/mm/aaaa" msprop:IsLogical="True" msprop:DbColumnName="DateLabel" msprop:ComputedColumnExpression="CONVERT(nvarchar(10), FullDateAlternateKey, 103)" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearLabel" msprop:Description="Annee civile" msprop:IsLogical="True" msprop:DbColumnName="YearLabel" msprop:ComputedColumnExpression="CAST(CalendarYear AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SemesterLabel" msprop:Description="Semestre" msprop:IsLogical="True" msprop:DbColumnName="SemesterLabel" msprop:ComputedColumnExpression="N'S' + CAST(CalendarSemester AS nvarchar(1)) + N' ' + CAST(CalendarYear AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="QuarterLabel" msprop:Description="Trimestre" msprop:IsLogical="True" msprop:DbColumnName="QuarterLabel" msprop:ComputedColumnExpression="N'T' + CAST(CalendarQuarter AS nvarchar(1)) + N' ' + CAST(CalendarYear AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MonthLabel" msprop:Description="Mois" msprop:IsLogical="True" msprop:DbColumnName="MonthLabel" msprop:ComputedColumnExpression="FrenchMonthName + N' ' + CAST(CalendarYear AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="FiscalYearLabel" msprop:Description="Exercice fiscal (juillet -&gt; juin)" msprop:IsLogical="True" msprop:DbColumnName="FiscalYearLabel" msprop:ComputedColumnExpression="N'EF ' + CAST(FiscalYear AS nvarchar(4)) + N'-' + CAST(FiscalYear + 1 AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="FiscalSemesterLabel" msprop:Description="Semestre fiscal" msprop:IsLogical="True" msprop:DbColumnName="FiscalSemesterLabel" msprop:ComputedColumnExpression="N'S' + CAST(FiscalSemester AS nvarchar(1)) + N' EF ' + CAST(FiscalYear AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="FiscalQuarterLabel" msprop:Description="Trimestre fiscal" msprop:IsLogical="True" msprop:DbColumnName="FiscalQuarterLabel" msprop:ComputedColumnExpression="N'T' + CAST(FiscalQuarter AS nvarchar(1)) + N' EF ' + CAST(FiscalYear AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimAccount" msprop:DbTableName="DimAccount" msprop:FriendlyName="DimAccount" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AccountKey" msprop:DbColumnName="AccountKey" type="xs:int" />
+                  <xs:element name="ParentAccountKey" msprop:DbColumnName="ParentAccountKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="AccountCodeAlternateKey" msprop:DbColumnName="AccountCodeAlternateKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="ParentAccountCodeAlternateKey" msprop:DbColumnName="ParentAccountCodeAlternateKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="AccountDescription" msprop:DbColumnName="AccountDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AccountType" msprop:DbColumnName="AccountType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Operator" msprop:DbColumnName="Operator" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CustomMembers" msprop:DbColumnName="CustomMembers" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="300" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ValueType" msprop:DbColumnName="ValueType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CustomMemberOptions" msprop:DbColumnName="CustomMemberOptions" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="200" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AccountLabel" msprop:Description="Code et libelle du compte" msprop:IsLogical="True" msprop:DbColumnName="AccountLabel" msprop:ComputedColumnExpression="CAST(AccountCodeAlternateKey AS nvarchar(10)) + N' - ' + AccountDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimCurrency" msprop:DbTableName="DimCurrency" msprop:FriendlyName="DimCurrency" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CurrencyKey" msprop:DbColumnName="CurrencyKey" type="xs:int" />
+                  <xs:element name="CurrencyAlternateKey" msprop:DbColumnName="CurrencyAlternateKey">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CurrencyName" msprop:DbColumnName="CurrencyName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimOrganization" msprop:DbTableName="DimOrganization" msprop:FriendlyName="DimOrganization" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="OrganizationKey" msprop:DbColumnName="OrganizationKey" type="xs:int" />
+                  <xs:element name="ParentOrganizationKey" msprop:DbColumnName="ParentOrganizationKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PercentageOfOwnership" msprop:DbColumnName="PercentageOfOwnership" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="16" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="OrganizationName" msprop:DbColumnName="OrganizationName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CurrencyKey" msprop:DbColumnName="CurrencyKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="OrganizationAlternateKey" msprop:DbColumnName="OrganizationAlternateKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="ParentOrganizationAlternateKey" msprop:DbColumnName="ParentOrganizationAlternateKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="RowStartDate" msprop:DbColumnName="RowStartDate" type="xs:dateTime" />
+                  <xs:element name="RowEndDate" msprop:DbColumnName="RowEndDate" type="xs:dateTime" />
+                  <xs:element name="IsCurrent" msprop:DbColumnName="IsCurrent" type="xs:boolean" />
+                  <xs:element name="OrganizationLabel" msprop:Description="Nom affiche : distingue les versions historisees (SCD 2)" msprop:IsLogical="True" msprop:DbColumnName="OrganizationLabel" msprop:ComputedColumnExpression="OrganizationName + CASE WHEN IsCurrent = 0 THEN N' (jusqu''au ' + CONVERT(nvarchar(10), RowEndDate, 103) + N')' WHEN RowStartDate &gt; '19000101' THEN N' (depuis le ' + CONVERT(nvarchar(10), RowStartDate, 103) + N')' ELSE N'' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="VersionLabel" msprop:Description="Statut SCD 2" msprop:IsLogical="True" msprop:DbColumnName="VersionLabel" msprop:ComputedColumnExpression="CASE WHEN IsCurrent = 1 THEN N'Version courante' ELSE N'Version historique' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="OwnershipLabel" msprop:Description="Pourcentage de detention" msprop:IsLogical="True" msprop:DbColumnName="OwnershipLabel" msprop:ComputedColumnExpression="CAST(CAST(CAST(PercentageOfOwnership AS decimal(5,2)) * 100 AS int) AS nvarchar(4)) + N' %'" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimDepartmentGroup" msprop:DbTableName="DimDepartmentGroup" msprop:FriendlyName="DimDepartmentGroup" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DepartmentGroupKey" msprop:DbColumnName="DepartmentGroupKey" type="xs:int" />
+                  <xs:element name="ParentDepartmentGroupKey" msprop:DbColumnName="ParentDepartmentGroupKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="DepartmentGroupName" msprop:DbColumnName="DepartmentGroupName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimScenario" msprop:DbTableName="DimScenario" msprop:FriendlyName="DimScenario" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ScenarioKey" msprop:DbColumnName="ScenarioKey" type="xs:int" />
+                  <xs:element name="ScenarioName" msprop:DbColumnName="ScenarioName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactFinance" msprop:DbTableName="FactFinance" msprop:FriendlyName="FactFinance" msprop:TableType="Table" msprop:DataSourceID="LightFinanceDW" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="FinanceKey" msprop:DbColumnName="FinanceKey" type="xs:int" />
+                  <xs:element name="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="OrganizationKey" msprop:DbColumnName="OrganizationKey" type="xs:int" />
+                  <xs:element name="DepartmentGroupKey" msprop:DbColumnName="DepartmentGroupKey" type="xs:int" />
+                  <xs:element name="ScenarioKey" msprop:DbColumnName="ScenarioKey" type="xs:int" />
+                  <xs:element name="AccountKey" msprop:DbColumnName="AccountKey" type="xs:int" />
+                  <xs:element name="Amount" msprop:DbColumnName="Amount" type="xs:double" />
+                  <xs:element name="Date" msprop:DbColumnName="Date" type="xs:dateTime" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimDate" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimAccount_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimAccount" />
+          <xs:field xpath="AccountKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimCurrency_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimCurrency" />
+          <xs:field xpath="CurrencyKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimOrganization_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimOrganization" />
+          <xs:field xpath="OrganizationKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimDepartmentGroup_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimDepartmentGroup" />
+          <xs:field xpath="DepartmentGroupKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimScenario_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimScenario" />
+          <xs:field xpath="ScenarioKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactFinance_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactFinance" />
+          <xs:field xpath="FinanceKey" />
+        </xs:unique>
+      </xs:element>
+      <xs:annotation>
+        <xs:appinfo>
+          <msdata:Relationship name="FK_FactFinance_DimDate" msdata:parent="dbo_DimDate" msdata:child="dbo_FactFinance" msdata:parentkey="DateKey" msdata:childkey="DateKey" />
+          <msdata:Relationship name="FK_FactFinance_DimAccount" msdata:parent="dbo_DimAccount" msdata:child="dbo_FactFinance" msdata:parentkey="AccountKey" msdata:childkey="AccountKey" />
+          <msdata:Relationship name="FK_FactFinance_DimOrganization" msdata:parent="dbo_DimOrganization" msdata:child="dbo_FactFinance" msdata:parentkey="OrganizationKey" msdata:childkey="OrganizationKey" />
+          <msdata:Relationship name="FK_FactFinance_DimDepartmentGroup" msdata:parent="dbo_DimDepartmentGroup" msdata:child="dbo_FactFinance" msdata:parentkey="DepartmentGroupKey" msdata:childkey="DepartmentGroupKey" />
+          <msdata:Relationship name="FK_FactFinance_DimScenario" msdata:parent="dbo_DimScenario" msdata:child="dbo_FactFinance" msdata:parentkey="ScenarioKey" msdata:childkey="ScenarioKey" />
+          <msdata:Relationship name="FK_DimOrganization_DimCurrency" msdata:parent="dbo_DimCurrency" msdata:child="dbo_DimOrganization" msdata:parentkey="CurrencyKey" msdata:childkey="CurrencyKey" />
+          <msdata:Relationship name="FK_DimAccount_DimAccount" msdata:parent="dbo_DimAccount" msdata:child="dbo_DimAccount" msdata:parentkey="AccountKey" msdata:childkey="ParentAccountKey" />
+          <msdata:Relationship name="FK_DimOrganization_DimOrganization" msdata:parent="dbo_DimOrganization" msdata:child="dbo_DimOrganization" msdata:parentkey="OrganizationKey" msdata:childkey="ParentOrganizationKey" />
+          <msdata:Relationship name="FK_DimDepartmentGroup_DimDepartmentGroup" msdata:parent="dbo_DimDepartmentGroup" msdata:child="dbo_DimDepartmentGroup" msdata:parentkey="DepartmentGroupKey" msdata:childkey="ParentDepartmentGroupKey" />
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:schema>
+    <LightFinanceDW xmlns="" />
+  </Schema>
+</DataSourceView>

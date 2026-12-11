@@ -1,0 +1,9 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Finance</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fact Finance</ID>
+      <Partitions><Partition><ID>Fact Finance</ID><Name>Finance</Name><Source xsi:type="DsvTableBinding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><DataSourceViewID>LightFinanceDW</DataSourceViewID><TableID>dbo_FactFinance</TableID></Source><StorageMode>Molap</StorageMode><ProcessingMode>Regular</ProcessingMode></Partition></Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

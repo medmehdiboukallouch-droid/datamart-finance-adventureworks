@@ -1,0 +1,453 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:21:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="DimDepartmentGroup depuis la base transactionnelle AdventureWorks (HumanResources.Department) ; delta SCD 1."
+  DTS:DTSID="{9740FAFA-ACCE-4934-B4E1-372631CD9199}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadDimDepartmentGroup"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{0A613AE1-7CCC-4640-A90B-703F7B188F88}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_AdventureWorks_OLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9314E833-B1BF-4404-A7BF-AF43047C946A}"
+      DTS:ObjectName="CM_AdventureWorks_OLTP">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::SourceOltpDatabase]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AdventureWorks;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimDepartmentGroup;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_LightFinanceDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{16B59DE4-458A-48AF-B0DF-D5BF96B34241}"
+      DTS:ObjectName="CM_LightFinanceDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimDepartmentGroup;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Delta SCD1 DimDepartmentGroup"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Cree la racine Corporate si besoin et insere les nouveaux groupes."
+      DTS:DTSID="{8385E4D1-E348-409D-8769-8F99EB46FF2C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta SCD1 DimDepartmentGroup"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{16B59DE4-458A-48AF-B0DF-D5BF96B34241}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Load_DimDepartmentGroup;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraire vers stg_DepartmentGroup"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Copie de la source vers la zone de transit."
+      DTS:DTSID="{8692C406-80C5-4A23-A0AB-9DF7E1323029}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire vers stg_DepartmentGroup"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="OLTP HumanResources Department"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(GroupName AS nvarchar(50)) AS DepartmentGroupName, MIN(DepartmentID) AS FirstDepartmentID, COUNT(*) AS DepartmentCount FROM HumanResources.Department GROUP BY GroupName</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_AdventureWorks_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_AdventureWorks_OLTP]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[DepartmentGroupName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].ExternalColumns[DepartmentGroupName]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[DepartmentGroupName]"
+                      name="DepartmentGroupName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[FirstDepartmentID]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].ExternalColumns[FirstDepartmentID]"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[FirstDepartmentID]"
+                      name="FirstDepartmentID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[DepartmentCount]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].ExternalColumns[DepartmentCount]"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[DepartmentCount]"
+                      name="DepartmentCount"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].ExternalColumns[DepartmentGroupName]"
+                      dataType="wstr"
+                      length="50"
+                      name="DepartmentGroupName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].ExternalColumns[FirstDepartmentID]"
+                      dataType="i2"
+                      name="FirstDepartmentID" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].ExternalColumns[DepartmentCount]"
+                      dataType="i4"
+                      name="DepartmentCount" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[DepartmentGroupName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[DepartmentGroupName]"
+                      name="DepartmentGroupName" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[FirstDepartmentID]"
+                      dataType="i2"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[FirstDepartmentID]"
+                      name="FirstDepartmentID" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[DepartmentCount]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[DepartmentCount]"
+                      name="DepartmentCount" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Staging stg_DepartmentGroup"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[DepartmentGroup]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].Columns[DepartmentGroupName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="DepartmentGroupName"
+                      externalMetadataColumnId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentGroupName]"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[DepartmentGroupName]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].Columns[FirstDepartmentID]"
+                      cachedDataType="i2"
+                      cachedName="FirstDepartmentID"
+                      externalMetadataColumnId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].ExternalColumns[FirstDepartmentID]"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[FirstDepartmentID]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].Columns[DepartmentCount]"
+                      cachedDataType="i4"
+                      cachedName="DepartmentCount"
+                      externalMetadataColumnId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentCount]"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB].Columns[DepartmentCount]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentGroupName]"
+                      dataType="wstr"
+                      length="50"
+                      name="DepartmentGroupName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].ExternalColumns[FirstDepartmentID]"
+                      dataType="i2"
+                      name="FirstDepartmentID" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentCount]"
+                      dataType="i4"
+                      name="DepartmentCount" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire vers stg_DepartmentGroup.Paths[Sortie de source OLE DB]"
+              endId="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider stg_DepartmentGroup"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Le staging ne contient que l'extraction du jour."
+      DTS:DTSID="{761CA610-B437-4173-9783-CB0E7AF5615D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider stg_DepartmentGroup"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{16B59DE4-458A-48AF-B0DF-D5BF96B34241}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [stg].[DepartmentGroup];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{7F3A76DE-E0BA-44C4-BF61-C84D68CF071A\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{7F3A76DE-E0BA-44C4-BF61-C84D68CF071A}"
+      DTS:From="Package\Extraire vers stg_DepartmentGroup"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{7F3A76DE-E0BA-44C4-BF61-C84D68CF071A}"
+      DTS:To="Package\Delta SCD1 DimDepartmentGroup" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{D37B202A-4255-4ED1-9C66-151FE95E5D5A\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{D37B202A-4255-4ED1-9C66-151FE95E5D5A}"
+      DTS:From="Package\Vider stg_DepartmentGroup"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{D37B202A-4255-4ED1-9C66-151FE95E5D5A}"
+      DTS:To="Package\Extraire vers stg_DepartmentGroup" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Vider stg_DepartmentGroup"
+          TopLeft="40,30" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Extraire vers stg_DepartmentGroup"
+          TopLeft="40,130" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Delta SCD1 DimDepartmentGroup"
+          TopLeft="40,230" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extraire vers stg_DepartmentGroup">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_DepartmentGroup\OLTP HumanResources Department"
+          TopLeft="60,30" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_DepartmentGroup\Staging stg_DepartmentGroup"
+          TopLeft="60,130" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

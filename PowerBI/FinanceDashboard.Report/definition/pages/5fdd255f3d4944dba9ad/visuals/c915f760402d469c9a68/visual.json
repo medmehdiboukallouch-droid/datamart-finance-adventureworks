@@ -1,0 +1,259 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c915f760402d469c9a68",
+  "position": {
+    "x": 16,
+    "y": 462,
+    "z": 1300,
+    "height": 250,
+    "width": 744,
+    "tabOrder": 1300
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Compte"
+                        }
+                      },
+                      "Hierarchy": "Comptes"
+                    }
+                  },
+                  "Level": "Niveau 01"
+                }
+              },
+              "queryRef": "Compte.Comptes.Niveau 01",
+              "nativeQueryRef": "Niveau 01",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Compte"
+                        }
+                      },
+                      "Hierarchy": "Comptes"
+                    }
+                  },
+                  "Level": "Niveau 02"
+                }
+              },
+              "queryRef": "Compte.Comptes.Niveau 02",
+              "nativeQueryRef": "Niveau 02",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Compte"
+                        }
+                      },
+                      "Hierarchy": "Comptes"
+                    }
+                  },
+                  "Level": "Niveau 03"
+                }
+              },
+              "queryRef": "Compte.Comptes.Niveau 03",
+              "nativeQueryRef": "Niveau 03",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Compte"
+                        }
+                      },
+                      "Hierarchy": "Comptes"
+                    }
+                  },
+                  "Level": "Niveau 04"
+                }
+              },
+              "queryRef": "Compte.Comptes.Niveau 04",
+              "nativeQueryRef": "Niveau 04",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Compte"
+                        }
+                      },
+                      "Hierarchy": "Comptes"
+                    }
+                  },
+                  "Level": "Niveau 05"
+                }
+              },
+              "queryRef": "Compte.Comptes.Niveau 05",
+              "nativeQueryRef": "Niveau 05",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Compte"
+                        }
+                      },
+                      "Hierarchy": "Comptes"
+                    }
+                  },
+                  "Level": "Niveau 06"
+                }
+              },
+              "queryRef": "Compte.Comptes.Niveau 06",
+              "nativeQueryRef": "Niveau 06",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance"
+                    }
+                  },
+                  "Property": "Réel"
+                }
+              },
+              "queryRef": "Finance.Réel",
+              "nativeQueryRef": "Réel"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance"
+                    }
+                  },
+                  "Property": "Budget"
+                }
+              },
+              "queryRef": "Finance.Budget",
+              "nativeQueryRef": "Budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance"
+                    }
+                  },
+                  "Property": "Écart Réel - Budget"
+                }
+              },
+              "queryRef": "Finance.Écart Réel - Budget",
+              "nativeQueryRef": "Écart Réel - Budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Finance"
+                    }
+                  },
+                  "Property": "Écart % / Budget"
+                }
+              },
+              "queryRef": "Finance.Écart % / Budget",
+              "nativeQueryRef": "Écart % / Budget"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Compte de résultat et bilan (dépliez avec +)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

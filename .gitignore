@@ -1,0 +1,27 @@
+# Fichiers propres au poste (Visual Studio, Power BI)
+.vs/
+*.user
+*.suo
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Binaires : recompilés par tools/Build-Tools.ps1
+tools/**/*.exe
+tools/**/*.dll
+tools/amo/
+tools/SsisGenerator/build.rsp
+
+# Vidéos et images d'enregistrement (trop lourdes pour Git)
+*.mkv
+*.mp4
+docs/guide_img/
+docs/guide_src/
+
+# Aides personnelles de préparation de la soutenance
+docs/Guide_Video_*.pdf
+docs/SCRIPT_DEMO.md
+docs/GUIDE_VIDEO.md
+tools/Video/
+
+# Sujet fourni par l'enseignant (non redistribué)
+docs/miniProjetDWH2026.pdf

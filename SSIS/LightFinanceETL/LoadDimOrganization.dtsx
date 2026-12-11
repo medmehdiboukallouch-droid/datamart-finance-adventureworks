@@ -1,0 +1,699 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/28/2026 9:22:03 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MEHDIAJMI"
+  DTS:CreatorName="Mini-projet DWH"
+  DTS:Description="DimOrganization depuis AdventureWorksDW ; SCD 1 (nom) + SCD 2 (detention, devise, rattachement)."
+  DTS:DTSID="{A720C78F-E2D7-4F5D-8A48-8BDBFE7AE2E9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadDimOrganization"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{CD7BFF3D-A045-4231-880A-E4FBA05D9A9D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9CA6A7FC-9184-43EC-BD8B-F2C20A761CD2}"
+      DTS:ObjectName="CM_AdventureWorksDW">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::SourceDwDatabase]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AdventureWorksDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimOrganization;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_LightFinanceDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F3079822-126C-4AAF-85DA-C9487EF8912F}"
+      DTS:ObjectName="CM_LightFinanceDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LightFinanceDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Auto Translate=False;Application Name=SSIS-LightFinanceETL-LoadDimOrganization;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Extraire vers stg_Organization"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Copie de la source vers la zone de transit."
+      DTS:DTSID="{C22FAFE7-F2FB-40F5-82B5-7DEFC18EA8F4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire vers stg_Organization"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="AdventureWorksDW DimOrganization"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT o.OrganizationKey AS OrganizationAlternateKey, o.ParentOrganizationKey AS ParentOrganizationAlternateKey, o.PercentageOfOwnership, o.OrganizationName, c.CurrencyAlternateKey FROM dbo.DimOrganization o LEFT JOIN dbo.DimCurrency c ON c.CurrencyKey = o.CurrencyKey</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_AdventureWorksDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[OrganizationAlternateKey]"
+                      name="OrganizationAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[ParentOrganizationAlternateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[ParentOrganizationAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[ParentOrganizationAlternateKey]"
+                      name="ParentOrganizationAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[PercentageOfOwnership]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[PercentageOfOwnership]"
+                      length="16"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[PercentageOfOwnership]"
+                      name="PercentageOfOwnership"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[OrganizationName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[OrganizationName]"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[OrganizationName]"
+                      name="OrganizationName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[CurrencyAlternateKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[CurrencyAlternateKey]"
+                      length="3"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[CurrencyAlternateKey]"
+                      name="CurrencyAlternateKey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      name="OrganizationAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[ParentOrganizationAlternateKey]"
+                      dataType="i4"
+                      name="ParentOrganizationAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[PercentageOfOwnership]"
+                      dataType="wstr"
+                      length="16"
+                      name="PercentageOfOwnership" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[OrganizationName]"
+                      dataType="wstr"
+                      length="50"
+                      name="OrganizationName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].ExternalColumns[CurrencyAlternateKey]"
+                      dataType="wstr"
+                      length="3"
+                      name="CurrencyAlternateKey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[OrganizationAlternateKey]"
+                      name="OrganizationAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[ParentOrganizationAlternateKey]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[ParentOrganizationAlternateKey]"
+                      name="ParentOrganizationAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[PercentageOfOwnership]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[PercentageOfOwnership]"
+                      name="PercentageOfOwnership" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[OrganizationName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[OrganizationName]"
+                      name="OrganizationName" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[CurrencyAlternateKey]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[CurrencyAlternateKey]"
+                      name="CurrencyAlternateKey" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Lookup CurrencyKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CurrencyKey, CurrencyAlternateKey FROM dbo.DimCurrency</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CurrencyAlternateKey" dataType="DT_WSTR" length="3" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de lignage se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Inputs[Entrée de recherche].Columns[CurrencyAlternateKey]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CurrencyAlternateKey"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[CurrencyAlternateKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CurrencyAlternateKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie de recherche avec correspondance].Columns[CurrencyKey]"
+                      dataType="i4"
+                      description="Cle de substitution de la devise dans le datamart"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie de recherche avec correspondance].Columns[CurrencyKey]"
+                      name="CurrencyKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">CurrencyKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire vers stg_Organization\Staging stg_Organization"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Staging stg_Organization"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Organization]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_LightFinanceDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].Columns[OrganizationAlternateKey]"
+                      cachedDataType="i4"
+                      cachedName="OrganizationAlternateKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[OrganizationAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].Columns[ParentOrganizationAlternateKey]"
+                      cachedDataType="i4"
+                      cachedName="ParentOrganizationAlternateKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[ParentOrganizationAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[ParentOrganizationAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].Columns[PercentageOfOwnership]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="PercentageOfOwnership"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[PercentageOfOwnership]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[PercentageOfOwnership]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].Columns[OrganizationName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="OrganizationName"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[OrganizationName]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[OrganizationName]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].Columns[CurrencyAlternateKey]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CurrencyAlternateKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[CurrencyAlternateKey]"
+                      lineageId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB].Columns[CurrencyAlternateKey]" />
+                    <inputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].Columns[CurrencyKey]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      externalMetadataColumnId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[CurrencyKey]"
+                      lineageId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie de recherche avec correspondance].Columns[CurrencyKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[OrganizationAlternateKey]"
+                      dataType="i4"
+                      name="OrganizationAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[ParentOrganizationAlternateKey]"
+                      dataType="i4"
+                      name="ParentOrganizationAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[PercentageOfOwnership]"
+                      dataType="wstr"
+                      length="16"
+                      name="PercentageOfOwnership" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[OrganizationName]"
+                      dataType="wstr"
+                      length="50"
+                      name="OrganizationName" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[CurrencyAlternateKey]"
+                      dataType="wstr"
+                      length="3"
+                      name="CurrencyAlternateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB].ExternalColumns[CurrencyKey]"
+                      dataType="i4"
+                      name="CurrencyKey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\Staging stg_Organization.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire vers stg_Organization\Staging stg_Organization.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire vers stg_Organization\Staging stg_Organization.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire vers stg_Organization.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\Extraire vers stg_Organization\Staging stg_Organization.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\Extraire vers stg_Organization.Paths[Sortie de source OLE DB]"
+              endId="Package\Extraire vers stg_Organization\Lookup CurrencyKey.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SCD1 + SCD2 DimOrganization"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Type 1 : nom. Type 2 : pourcentage de detention, devise, parent. Date d'effet : parametre ScdEffectiveDate (vide = aujourd'hui)."
+      DTS:DTSID="{C1816387-23AE-433B-A6D0-178EC41C6162}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SCD1 + SCD2 DimOrganization"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_Load_DimOrganization @EffectiveDate = " + (@[$Project::ScdEffectiveDate] == "" ? "NULL" : "'" + @[$Project::ScdEffectiveDate] + "'") + ";"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F3079822-126C-4AAF-85DA-C9487EF8912F}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Load_DimOrganization @EffectiveDate = NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider stg_Organization"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Le staging ne contient que l'extraction du jour."
+      DTS:DTSID="{10AC91E3-2AF9-464B-9DBF-8CEB853D5FBA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider stg_Organization"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F3079822-126C-4AAF-85DA-C9487EF8912F}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [stg].[Organization];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{E08B4356-840E-45A4-9A6D-58E7F77573A7\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{E08B4356-840E-45A4-9A6D-58E7F77573A7}"
+      DTS:From="Package\Extraire vers stg_Organization"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{E08B4356-840E-45A4-9A6D-58E7F77573A7}"
+      DTS:To="Package\SCD1 + SCD2 DimOrganization" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{FB9AD43C-9AD1-47D8-BE15-F0714078652E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{FB9AD43C-9AD1-47D8-BE15-F0714078652E}"
+      DTS:From="Package\Vider stg_Organization"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{FB9AD43C-9AD1-47D8-BE15-F0714078652E}"
+      DTS:To="Package\Extraire vers stg_Organization" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Vider stg_Organization"
+          TopLeft="40,30" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Extraire vers stg_Organization"
+          TopLeft="40,130" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\SCD1 + SCD2 DimOrganization"
+          TopLeft="40,230" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extraire vers stg_Organization">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Organization\AdventureWorksDW DimOrganization"
+          TopLeft="60,30" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Organization\Lookup CurrencyKey"
+          TopLeft="60,130" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\Extraire vers stg_Organization\Staging stg_Organization"
+          TopLeft="60,230" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
